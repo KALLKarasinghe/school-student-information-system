@@ -11,27 +11,37 @@ git config --global user.name "Your Name"
 git config --global user.email "your-github-email@example.com"
 ```
 
-## 2. Branching Workflow
+## 2. Branching Workflow (`feature/*` → `develop` → `main`)
 
-Avoid pushing directly to `main` once development starts. Use feature branches:
+Both `main` and `develop` are **protected branches** — direct pushes, force pushes, and branch deletions are blocked. All changes must go through a **Pull Request (PR)** with at least **1 teammate approval**.
+
+- **`main`** — Stable, submission-ready branch (updated from `develop` at milestones and final release).
+- **`develop`** — Active integration branch where all completed features are merged and tested together.
+- **`feature/<task-name>`** — Individual task branches created **from `develop`**.
 
 ```bash
-# 1. Update main
-git checkout main
-git pull origin main
+# 1. Switch to develop and pull the latest changes
+git checkout develop
+git pull origin develop
 
-# 2. Create a branch for your task
-git checkout -b feature/student-crud
+# 2. Create a feature branch for your assigned issue
+git checkout -b feature/frontend-login
 
 # 3. Make small, regular commits as you work
 git add .
-git commit -m "feat(students): add Student model and serializer"
+git commit -m "feat(login): build responsive login form layout"
 
-# 4. Push your branch to GitHub
-git push -u origin feature/student-crud
+# 4. Push your feature branch to GitHub
+git push -u origin feature/frontend-login
 ```
 
-Then open a **Pull Request (PR)** on GitHub into `main`, let another teammate review it, and merge.
+Then:
+1. Open a **Pull Request (PR)** on GitHub with **base: `develop`** ← **compare: `feature/<your-branch>`**.
+2. Link your issue in the PR description (e.g., `Closes #1`).
+3. Request **1 teammate** to review and approve your PR.
+4. Merge using **"Create a merge commit"** *(avoid Squash and merge so every member's individual commits stay visible in Git history)*.
+
+When a milestone is complete and tested on `develop`, open a PR from **`develop` → `main`**, get 1 approval, and merge.
 
 ## 3. Commit Message Convention
 
