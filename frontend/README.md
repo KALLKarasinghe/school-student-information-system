@@ -1,12 +1,11 @@
-# Frontend — React
+# React + Vite
 
-The School Student Information System login page is built with React and Vite.
+The School Student Information System frontend is built with React and Vite.
 
-## UI Guidelines
+Currently, two official plugins are available:
 
-- Build with **modern reusable components** (e.g., `Navbar`, `DataTable`, `SearchBar`, `Modal`, `FormInput`).
-- Keep the layout clean and **responsive** across desktop and mobile screens.
-- Fetch and mutate data asynchronously via the Django REST API (`fetch` or `axios`) without full page reloads.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
 ## Setup
 
