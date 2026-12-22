@@ -1,6 +1,6 @@
 # Frontend — React
 
-This directory will hold the React frontend application.
+The School Student Information System login page is built with React and Vite.
 
 ## UI Guidelines
 
@@ -8,11 +8,20 @@ This directory will hold the React frontend application.
 - Keep the layout clean and **responsive** across desktop and mobile screens.
 - Fetch and mutate data asynchronously via the Django REST API (`fetch` or `axios`) without full page reloads.
 
-## Suggested Initialization Steps
+## Setup
 
 ```bash
-cd frontend
-npm create vite@latest . -- --template react
 npm install
 npm run dev
 ```
+
+Vite prints the local URL after the development server starts. Create a production
+build with `npm run build`.
+
+## Authentication status
+
+The backend directory currently contains setup guidance only and does not provide
+an authentication endpoint. The login page therefore calls the isolated
+`src/services/authService.js` placeholder, which intentionally reports that
+sign-in is unavailable and never authenticates or redirects a user. Replace this
+service with the agreed backend API call once that endpoint is implemented.
