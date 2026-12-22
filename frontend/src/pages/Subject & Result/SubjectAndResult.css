@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Reddit+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap");
+
+/* Colour palette from the School Hub design system */
+.sr-page {
+  --primary: #1d4ed8;
+  --primary-container: #dbeafe;
+  --secondary: #475569;
+  --secondary-container: #e2e8f0;
+  --surface: #ffffff;
+  --text: #0f1b3d;
+
+  font-family: "Reddit Sans", sans-serif;
+  color: var(--text);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sr-page h2,
+.sr-page h3 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  margin: 0;
+}
+
+/* ---------- Subject cards ---------- */
+.sr-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.sr-subject-card {
+  background: var(--surface);
+  border: 1px solid var(--secondary-container);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+.sr-subject-card.selected {
+  border: 2px solid var(--primary);
+}
+
+.sr-subject-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sr-code {
+  font-family: "Source Code Pro", monospace;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.sr-subject-card.selected .sr-code {
+  color: var(--primary);
+}
+
+.sr-selected-tag {
+  background: var(--primary-container);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sr-subject-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.sr-subject-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+/* ---------- Filters ---------- */
+.sr-filters {
+  background: var(--surface);
+  border: 1px solid var(--secondary-container);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sr-selects {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sr-selects select {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--secondary-container);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.sr-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sr-btn-primary:hover {
+  background: #1e40af;
+}
+
+/* ---------- Table ---------- */
+.sr-table-card {
+  background: var(--surface);
+  border: 1px solid var(--secondary-container);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.sr-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px;
+}
+
+.sr-table-header h2 {
+  font-size: 18px;
+}
+
+.sr-table-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.sr-table-header .sr-scale {
+  margin: 0;
+}
+
+.sr-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sr-table-card th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--secondary);
+  background: #f8fafc;
+  padding: 12px 20px;
+  border-top: 1px solid var(--secondary-container);
+  border-bottom: 1px solid var(--secondary-container);
+}
+
+.sr-table-card td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--secondary-container);
+}
+
+.sr-table-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sr-table-card .num {
+  text-align: right;
+}
+
+.sr-table-card .total {
+  font-weight: 700;
+}
+
+.sr-table-card .mono {
+  font-family: "Source Code Pro", monospace;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+/* ---------- Grade badges ---------- */
+.sr-grade {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.grade-A { background: #dcfce7; color: #15803d; }
+.grade-B { background: #dbeafe; color: #1d4ed8; }
+.grade-C { background: #e0f2fe; color: #0369a1; }
+.grade-S { background: #fef3c7; color: #b45309; }
+.grade-W { background: #fee2e2; color: #b91c1c; }
