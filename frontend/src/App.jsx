@@ -1,7 +1,7 @@
-import SubjectAndResult from "./Pages/Subject & Result/SubjectAndResult";
+import AddEditStudent from "./pages/Students/addeditStudent";
 
 function App() {
-  return <SubjectAndResult />;
+  return <AddEditStudent />;
 }
 
 export default App;
