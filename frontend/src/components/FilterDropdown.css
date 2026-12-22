@@ -1,0 +1,41 @@
+.sis-filter-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 155px;
+}
+
+.sis-filter-select {
+  width: 100%;
+  height: 40px;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid var(--sis-border);
+  border-radius: 8px;
+  background-color: var(--sis-surface);
+  color: var(--sis-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sis-filter-select:focus {
+  outline: none;
+  border-color: var(--sis-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.sis-filter-chevron {
+  position: absolute;
+  right: 10px;
+  font-size: 20px;
+  color: var(--sis-text-muted);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .sis-filter-dropdown {
+    width: 100%;
+  }
+}
