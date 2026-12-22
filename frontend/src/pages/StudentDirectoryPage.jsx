@@ -66,7 +66,13 @@ export function StudentDirectoryPage() {
           <div className="sis-student-cell">
             <StudentAvatar name={student.fullName} size="md" />
             <div className="sis-student-name-group">
-              <span className="sis-student-name">{student.fullName}</span>
+              <button
+                type="button"
+                className="sis-student-name-link"
+                onClick={() => navigate(`/students/${student.id}`)}
+              >
+                {student.fullName}
+              </button>
               {student.gender && (
                 <span className="sis-student-meta">{student.gender}</span>
               )}
@@ -99,8 +105,9 @@ export function StudentDirectoryPage() {
       },
       {
         key: "attendancePercentage",
-        label: "Attendance (%)",
+        label: "Attendance",
         sortable: true,
+        align: "right",
         render: (student) => {
           const level = getAttendanceLevel(student.attendancePercentage);
           const formatted = formatAttendance(student.attendancePercentage);
@@ -111,7 +118,7 @@ export function StudentDirectoryPage() {
               : "0%";
 
           return (
-            <div className="sis-attendance-cell">
+            <div className="sis-attendance-cell is-right">
               <div className="sis-attendance-row">
                 <span className={`sis-attendance-value is-${level}`}>
                   {formatted}
@@ -174,9 +181,8 @@ export function StudentDirectoryPage() {
         <div>
           <h1 className="sis-page-title">All Enrolled Students</h1>
           <p className="sis-page-subtitle">
-            <span className="sis-kpi-highlight">{totalActiveCount}</span> active{" "}
-            {totalActiveCount === 1 ? "student" : "students"} out of{" "}
-            {totalCount} total enrolled
+            <span className="sis-kpi-highlight">{totalActiveCount}</span> active
+            student records across Grades 6 to 13 ({totalCount} total)
             {hasActiveFilters && (
               <span className="sis-filtered-badge">
                 {" "}
@@ -191,7 +197,7 @@ export function StudentDirectoryPage() {
           className="sis-btn-primary"
           onClick={() => navigate("/students/new")}
         >
-          <span className="material-symbols-outlined">add</span>
+          <span className="material-symbols-outlined">person_add</span>
           <span>Add Student</span>
         </button>
       </header>

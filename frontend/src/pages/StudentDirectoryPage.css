@@ -199,9 +199,26 @@
   flex-direction: column;
 }
 
-.sis-student-name {
+.sis-student-name-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
   font-weight: 600;
   color: var(--sis-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sis-student-name-link:hover {
+  color: var(--sis-primary);
+  text-decoration: underline;
+}
+
+.sis-student-name-link:focus-visible {
+  outline: 2px solid var(--sis-primary);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .sis-student-meta {
@@ -237,6 +254,10 @@
   flex-direction: column;
   gap: 5px;
   min-width: 88px;
+}
+
+.sis-attendance-cell.is-right {
+  align-items: flex-end;
 }
 
 .sis-attendance-value {

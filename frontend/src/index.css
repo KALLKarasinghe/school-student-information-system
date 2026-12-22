@@ -19,10 +19,10 @@
   --sis-status-transferred-bg: #fef3c7;
   --sis-status-transferred-text: #b45309;
 
-  --sis-danger: #dc2626;
-  --sis-danger-bg: #fee2e2;
-  --sis-warning: #d97706;
-  --sis-success: #16a34a;
+  --sis-danger: #ba1a1a;
+  --sis-danger-bg: #ffdad6;
+  --sis-warning: #b45309;
+  --sis-success: #15803d;
 
   --sis-shadow-sm: 0 1px 2px rgba(15, 27, 61, 0.05);
   --sis-shadow-md: 0 4px 12px rgba(15, 27, 61, 0.08);
