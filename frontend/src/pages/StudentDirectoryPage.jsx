@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { AttendanceIndicator } from "../components/AttendanceIndicator";
 import { DataTable } from "../components/DataTable";
 import { FilterDropdown } from "../components/FilterDropdown";
 import { Pagination } from "../components/Pagination";
@@ -8,10 +9,6 @@ import { StatusBadge } from "../components/StatusBadge";
 import { StudentAvatar } from "../components/StudentAvatar";
 import { useStudents } from "../hooks/useStudents";
 import { GRADE_OPTIONS, STATUS_OPTIONS } from "../utils/constants";
-import {
-  formatAttendance,
-  getAttendanceLevel,
-} from "../utils/studentFormatters";
 import "./StudentDirectoryPage.css";
 
 /**
@@ -108,18 +105,12 @@ export function StudentDirectoryPage() {
         label: "Attendance",
         sortable: true,
         align: "right",
-        render: (student) => {
-          const level = getAttendanceLevel(student.attendancePercentage);
-          const formatted = formatAttendance(student.attendancePercentage);
-
-          return (
-            <div className="sis-attendance-cell is-right">
-              <span className={`sis-attendance-value is-${level}`}>
-                {formatted}
-              </span>
-            </div>
-          );
-        },
+        render: (student) => (
+          <AttendanceIndicator
+            percentage={student.attendancePercentage}
+            align="right"
+          />
+        ),
       },
       {
         key: "status",
