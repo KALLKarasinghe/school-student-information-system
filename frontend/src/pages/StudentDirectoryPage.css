@@ -181,10 +181,6 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--sis-text-primary);
-  background-color: #f8fafc;
-  border: 1px solid var(--sis-border);
-  padding: 3px 8px;
-  border-radius: 6px;
   white-space: nowrap;
 }
 
@@ -311,41 +307,33 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 12px;
 }
 
-.sis-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
-  border: 1px solid var(--sis-border);
-  border-radius: 6px;
-  background-color: var(--sis-surface);
-  color: var(--sis-text-primary);
-  font-size: 12px;
+.sis-action-link {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease,
-    color 0.15s ease;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, text-decoration 0.15s ease;
 }
 
-.sis-action-btn .material-symbols-outlined {
-  font-size: 16px;
+.sis-action-link.is-view {
+  color: var(--sis-primary);
+}
+
+.sis-action-link.is-edit {
   color: var(--sis-text-secondary);
 }
 
-.sis-action-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: var(--sis-primary);
+.sis-action-link:hover {
+  text-decoration: underline;
 }
 
-.sis-action-btn:hover .material-symbols-outlined {
-  color: var(--sis-primary);
-}
-
-.sis-action-btn:focus-visible {
+.sis-action-link:focus-visible {
   outline: 2px solid var(--sis-primary);
   outline-offset: 2px;
 }

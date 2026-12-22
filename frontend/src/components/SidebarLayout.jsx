@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { studentService } from "../services/StudentService";
 import { getInitials } from "../utils/studentFormatters";
 import "./SidebarLayout.css";
 
@@ -30,14 +29,23 @@ function getCurrentUser() {
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
-        name: parsed.full_name || parsed.name || parsed.username || "School Admin",
-        role: parsed.role || "Administrator",
+        name:
+          parsed.full_name ||
+          parsed.name ||
+          parsed.username ||
+          "Mrs. Anoma Ratnayake",
+        role: parsed.role || "Principal",
+        initials: parsed.initials || "AR",
       };
     }
   } catch {
     // Ignore malformed auth storage
   }
-  return { name: "School Admin", role: "Administrator" };
+  return {
+    name: "Mrs. Anoma Ratnayake",
+    role: "Principal",
+    initials: "AR",
+  };
 }
 
 /**
@@ -129,22 +137,6 @@ export function SidebarLayout({ children }) {
         </nav>
 
         <div className="sis-sidebar-footer">
-          <div
-            className={`sis-mode-pill ${
-              studentService.isMockMode ? "is-mock" : "is-api"
-            }`}
-            title={
-              studentService.isMockMode
-                ? "Using local mock repository"
-                : "Connected to Django REST API"
-            }
-          >
-            <span className="sis-mode-dot" aria-hidden="true" />
-            <span>
-              {studentService.isMockMode ? "Mock Data Mode" : "Django API Mode"}
-            </span>
-          </div>
-
           <button
             type="button"
             className="sis-nav-link sis-signout-btn"
@@ -161,10 +153,11 @@ export function SidebarLayout({ children }) {
         <header className="sis-top-header">
           <div className="sis-header-left">
             <h2 className="sis-header-title">{headerTitle}</h2>
-            <span className="sis-term-pill">2026 · Term 3</span>
           </div>
 
           <div className="sis-header-right">
+            <span className="sis-term-pill">2026 · Term 3</span>
+
             <div className="sis-notify-wrapper">
               <button
                 type="button"
@@ -174,6 +167,7 @@ export function SidebarLayout({ children }) {
                 aria-expanded={showNotice}
               >
                 <span className="material-symbols-outlined">notifications</span>
+                <span className="sis-notify-dot" aria-hidden="true" />
               </button>
               {showNotice && (
                 <div className="sis-notify-popover" role="status">
@@ -182,9 +176,11 @@ export function SidebarLayout({ children }) {
               )}
             </div>
 
+            <span className="sis-header-divider" aria-hidden="true" />
+
             <div className="sis-user-chip">
               <span className="sis-user-avatar" aria-hidden="true">
-                {getInitials(currentUser.name)}
+                {currentUser.initials || getInitials(currentUser.name)}
               </span>
               <div className="sis-user-meta">
                 <span className="sis-user-name">{currentUser.name}</span>

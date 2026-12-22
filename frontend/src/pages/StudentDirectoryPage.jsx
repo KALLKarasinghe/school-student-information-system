@@ -111,27 +111,12 @@ export function StudentDirectoryPage() {
         render: (student) => {
           const level = getAttendanceLevel(student.attendancePercentage);
           const formatted = formatAttendance(student.attendancePercentage);
-          const width =
-            student.attendancePercentage !== null &&
-            student.attendancePercentage !== undefined
-              ? `${Math.max(0, Math.min(100, student.attendancePercentage))}%`
-              : "0%";
 
           return (
             <div className="sis-attendance-cell is-right">
-              <div className="sis-attendance-row">
-                <span className={`sis-attendance-value is-${level}`}>
-                  {formatted}
-                </span>
-              </div>
-              {level !== "unknown" && (
-                <div className="sis-attendance-track" aria-hidden="true">
-                  <div
-                    className={`sis-attendance-fill is-${level}`}
-                    style={{ width }}
-                  />
-                </div>
-              )}
+              <span className={`sis-attendance-value is-${level}`}>
+                {formatted}
+              </span>
             </div>
           );
         },
@@ -151,21 +136,19 @@ export function StudentDirectoryPage() {
           <div className="sis-row-actions">
             <button
               type="button"
-              className="sis-action-btn"
+              className="sis-action-link is-view"
               onClick={() => navigate(`/students/${student.id}`)}
               aria-label={`View ${student.fullName}`}
             >
-              <span className="material-symbols-outlined">visibility</span>
-              <span>View</span>
+              View
             </button>
             <button
               type="button"
-              className="sis-action-btn"
+              className="sis-action-link is-edit"
               onClick={() => navigate(`/students/${student.id}/edit`)}
               aria-label={`Edit ${student.fullName}`}
             >
-              <span className="material-symbols-outlined">edit</span>
-              <span>Edit</span>
+              Edit
             </button>
           </div>
         ),
