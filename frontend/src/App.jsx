@@ -1,7 +1,12 @@
-import SubjectAndResult from "./Pages/Subject & Result/SubjectAndResult";
+import { BrowserRouter } from "react-router-dom";
+import { AppRoutes } from "./routes/AppRoutes";
 
 function App() {
-  return <SubjectAndResult />;
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 }
 
 export default App;
