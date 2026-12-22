@@ -5,7 +5,7 @@ import { API_CONFIG, STUDENT_STATUS } from "../utils/constants.js";
 
 /**
  * Application service encapsulating student directory business logic:
- * repository selection, CRUD orchestration, multi-criteria filtering, sorting, and pagination.
+ * repository selection, CRUD orchestration, multi-criteria filtering, sorting and pagination.
  */
 export class StudentService {
   constructor(repository = null, { isMockMode = API_CONFIG.USE_MOCK } = {}) {
@@ -40,7 +40,7 @@ export class StudentService {
   }
 
   /**
-   * Filters students by search query, grade, and enrollment status.
+   * Filters students by search query, grade and enrollment status.
    */
   filterStudents(students, { search = "", grade = "All Grades", status = "All Statuses" } = {}) {
     return students.filter((student) => {

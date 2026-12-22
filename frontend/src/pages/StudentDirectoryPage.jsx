@@ -181,8 +181,8 @@ export function StudentDirectoryPage() {
         <SearchInput
           value={search}
           onChange={setSearch}
-          placeholder="Search by student name, admission no, or guardian..."
-          ariaLabel="Search students by name, admission number, or guardian"
+          placeholder="Search by student name, admission no or guardian..."
+          ariaLabel="Search students by name, admission number or guardian"
         />
 
         <div className="sis-filter-group">
@@ -243,7 +243,7 @@ export function StudentDirectoryPage() {
               <h3>No students match your criteria</h3>
               <p>
                 {hasActiveFilters
-                  ? "Try adjusting your search query, grade, or status filter."
+                  ? "Try adjusting your search query, grade or status filter."
                   : "No student records are currently available."}
               </p>
               {hasActiveFilters && (

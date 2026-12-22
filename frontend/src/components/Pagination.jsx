@@ -24,7 +24,7 @@ function buildPageNumbers(current, total) {
 }
 
 /**
- * Reusable pagination footer displaying range summary, page buttons, and page-size selector.
+ * Reusable pagination footer displaying range summary, page buttons and page-size selector.
  */
 export function Pagination({
   page,

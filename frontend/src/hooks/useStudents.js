@@ -4,7 +4,7 @@ import { DEFAULT_PAGE_SIZE } from "../utils/constants";
 
 /**
  * Custom React hook encapsulating Student Directory state, filtering, sorting,
- * pagination, and asynchronous loading/error states.
+ * pagination and asynchronous loading/error states.
  */
 export function useStudents(service = studentService) {
   const [students, setStudents] = useState([]);

@@ -7,7 +7,7 @@ import { formatAttendance } from "../utils/studentFormatters";
 import "./StudentProfilePage.css";
 
 /**
- * Student Profile page displaying detailed student, classroom, and guardian records.
+ * Student Profile page displaying detailed student, classroom and guardian records.
  */
 export function StudentProfilePage() {
   const { id } = useParams();

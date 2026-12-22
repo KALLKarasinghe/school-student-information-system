@@ -2,7 +2,7 @@ import { STUDENT_STATUS } from "../utils/constants.js";
 
 /**
  * Realistic fictional dataset covering Grades 6 to 13, multiple sections,
- * Active/Inactive/Transferred statuses, and varied attendance percentages.
+ * Active/Inactive/Transferred statuses and varied attendance percentages.
  * Used exclusively by MockStudentRepository during frontend development.
  */
 export const MOCK_STUDENTS = [

@@ -71,7 +71,7 @@ export function StudentFormPage() {
             guardianContact: student.guardianContact || "",
             attendancePercentage:
               student.attendancePercentage !== null &&
-              student.attendancePercentage !== undefined
+                student.attendancePercentage !== undefined
                 ? String(student.attendancePercentage)
                 : "",
             status: student.status || STUDENT_STATUS.ACTIVE,
@@ -161,7 +161,7 @@ export function StudentFormPage() {
           <h1>{isEditMode ? "Edit Student Record" : "Add New Student"}</h1>
           <p>
             {isEditMode
-              ? "Update enrollment, classroom, and guardian details."
+              ? "Update enrollment, classroom and guardian details."
               : "Register a new student into the school directory."}
           </p>
         </div>

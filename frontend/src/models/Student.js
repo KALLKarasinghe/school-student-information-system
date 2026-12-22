@@ -4,7 +4,7 @@ import { Classroom } from "./Classroom.js";
 import { Guardian } from "./Guardian.js";
 
 /**
- * Domain model encapsulating Student attributes, derived properties, and API mapping.
+ * Domain model encapsulating Student attributes, derived properties and API mapping.
  * Aligns with the Django Student ORM model while exposing clean UI getters.
  */
 export class Student {
@@ -47,8 +47,8 @@ export class Student {
 
     this.attendancePercentage =
       attendancePercentage === null ||
-      attendancePercentage === undefined ||
-      attendancePercentage === ""
+        attendancePercentage === undefined ||
+        attendancePercentage === ""
         ? null
         : Number(attendancePercentage);
 
@@ -94,7 +94,7 @@ export class Student {
   }
 
   /**
-   * Case-insensitive match against name, admission number, guardian name, or guardian phone.
+   * Case-insensitive match against name, admission number, guardian name or guardian phone.
    * @param {string} query
    * @returns {boolean}
    */
@@ -146,24 +146,24 @@ export class Student {
     const classroomObj =
       raw.grade || raw.section
         ? new Classroom({
-            id:
-              (typeof raw.classroom === "object" ? raw.classroom?.id : raw.classroom) ??
-              raw.classroom_id ??
-              null,
-            grade: raw.grade ?? raw.classroom?.grade ?? raw.classroom_grade ?? "",
-            section: raw.section ?? raw.classroom?.section ?? raw.classroom_section ?? "",
-            name: raw.classroom_name ?? "",
-            academicYear: raw.classroom?.academic_year ?? raw.classroom?.academicYear ?? "2026",
-            teacher: raw.classroom?.teacher ?? "",
-          })
+          id:
+            (typeof raw.classroom === "object" ? raw.classroom?.id : raw.classroom) ??
+            raw.classroom_id ??
+            null,
+          grade: raw.grade ?? raw.classroom?.grade ?? raw.classroom_grade ?? "",
+          section: raw.section ?? raw.classroom?.section ?? raw.classroom_section ?? "",
+          name: raw.classroom_name ?? "",
+          academicYear: raw.classroom?.academic_year ?? raw.classroom?.academicYear ?? "2026",
+          teacher: raw.classroom?.teacher ?? "",
+        })
         : raw.classroom && typeof raw.classroom === "object"
           ? Classroom.fromApi(raw.classroom)
           : new Classroom({
-              id: typeof raw.classroom === "number" ? raw.classroom : raw.classroom_id ?? null,
-              grade: raw.classroom_grade ?? "",
-              section: raw.classroom_section ?? "",
-              name: raw.classroom_name ?? "",
-            });
+            id: typeof raw.classroom === "number" ? raw.classroom : raw.classroom_id ?? null,
+            grade: raw.classroom_grade ?? "",
+            section: raw.classroom_section ?? "",
+            name: raw.classroom_name ?? "",
+          });
 
     return new Student({
       id: raw.id ?? null,
