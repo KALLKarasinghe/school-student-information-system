@@ -1,0 +1,248 @@
+.um-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Header */
+.um-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.um-title {
+  font-family: var(--sis-font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  color: var(--sis-text-primary);
+}
+
+.um-subtitle {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--sis-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.um-count {
+  font-weight: 600;
+  color: var(--sis-text-primary);
+}
+
+.um-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--sis-radius-md);
+  background-color: var(--sis-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--sis-shadow-sm);
+  transition: background-color 120ms ease-out, opacity 120ms ease-out;
+}
+
+.um-btn-primary:hover:not(:disabled) {
+  background-color: var(--sis-primary-hover);
+}
+
+.um-btn-primary:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.um-btn-primary .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* Table Card */
+.um-table-card {
+  background-color: var(--sis-surface);
+  border: 1px solid var(--sis-border);
+  border-radius: 12px;
+  box-shadow: var(--sis-shadow-sm);
+  overflow: hidden;
+}
+
+.um-table-scroll {
+  overflow-x: auto;
+}
+
+.um-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.um-table thead tr {
+  background-color: var(--sis-canvas-bg);
+  border-bottom: 1px solid var(--sis-border);
+}
+
+.um-table th {
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sis-text-secondary);
+  white-space: nowrap;
+}
+
+.um-table tbody tr {
+  border-bottom: 1px solid var(--sis-border);
+  transition: background-color 120ms ease-out;
+}
+
+.um-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.um-row:hover {
+  background-color: rgba(244, 246, 250, 0.6);
+}
+
+.um-table td {
+  padding: 14px 20px;
+  vertical-align: middle;
+}
+
+.um-col-right {
+  text-align: right;
+}
+
+/* User Cell */
+.um-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 230px;
+}
+
+.um-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.um-user-info {
+  min-width: 0;
+}
+
+.um-user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sis-text-primary);
+  line-height: 20px;
+}
+
+.um-user-email {
+  font-size: 12px;
+  color: var(--sis-text-secondary);
+  line-height: 16px;
+}
+
+/* Pills & Color Tones (School Hub Design System) */
+.um-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.um-tone-primary {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.um-tone-info {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.um-tone-secondary {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.um-tone-warning {
+  background-color: #fef3c7;
+  color: #78350f;
+}
+
+.um-tone-error {
+  background-color: #ffdad6;
+  color: #93000a;
+}
+
+.um-status-success {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+.um-status-warning {
+  background-color: #fef3c7;
+  color: #78350f;
+}
+
+.um-status-neutral {
+  background-color: #eef2f7;
+  color: #475569;
+}
+
+/* Last Login */
+.um-last-login {
+  font-size: 12px;
+  color: var(--sis-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Row Action */
+.um-action-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sis-primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.um-action-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.um-action-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .um-btn-primary {
+    width: 100%;
+  }
+}

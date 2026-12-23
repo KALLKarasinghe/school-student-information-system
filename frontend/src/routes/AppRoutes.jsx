@@ -5,6 +5,7 @@ import { StudentDirectoryPage } from "../pages/StudentDirectoryPage";
 import { StudentFormPage } from "../pages/StudentFormPage";
 import { StudentProfilePage } from "../pages/StudentProfilePage";
 import SubjectAndResult from "../pages/Subject & Result/SubjectAndResult";
+import { UserManagementPage } from "../pages/UserManagementPage";
 
 function ModuleNotice({ title }) {
   return (
@@ -64,10 +65,7 @@ export function AppRoutes() {
                 path="/reports"
                 element={<ModuleNotice title="Reports & Analytics" />}
               />
-              <Route
-                path="/users"
-                element={<ModuleNotice title="User Management" />}
-              />
+              <Route path="/users" element={<UserManagementPage />} />
               <Route path="*" element={<Navigate to="/students" replace />} />
             </Routes>
           </SidebarLayout>
