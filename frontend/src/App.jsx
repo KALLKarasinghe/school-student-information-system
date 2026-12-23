@@ -1,7 +1,13 @@
-import AddEditStudent from "./pages/Students/addeditStudent";
+import { BrowserRouter } from "react-router-dom";
+import { AppRoutes } from "./routes/AppRoutes";
 
 function App() {
-  return <AddEditStudent />;
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 }
 
 export default App;
+
