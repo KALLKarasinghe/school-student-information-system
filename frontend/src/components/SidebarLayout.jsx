@@ -75,7 +75,7 @@ export function SidebarLayout({ children }) {
     localStorage.removeItem("user");
     localStorage.removeItem("auth_user");
     closeMobile();
-    navigate("/students");
+    navigate("/login");
   };
 
   return (

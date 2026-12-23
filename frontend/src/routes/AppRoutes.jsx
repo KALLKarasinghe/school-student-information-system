@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { SidebarLayout } from "../components/SidebarLayout";
+import Login from "../pages/Login";
 import { StudentDirectoryPage } from "../pages/StudentDirectoryPage";
 import { StudentFormPage } from "../pages/StudentFormPage";
 import { StudentProfilePage } from "../pages/StudentProfilePage";
@@ -28,29 +29,50 @@ function ModuleNotice({ title }) {
 }
 
 /**
- * Central application routing wrapped in the shared SidebarLayout.
- * Preserves existing team pages (Subject & Result) alongside Student Directory routes.
+ * Central application routing.
+ * Auth pages (/login) render full-screen without the sidebar;
+ * portal pages render inside the shared SidebarLayout.
  */
 export function AppRoutes() {
   return (
-    <SidebarLayout>
-      <Routes>
-        <Route path="/" element={<Navigate to="/students" replace />} />
-        <Route path="/dashboard" element={<ModuleNotice title="Dashboard" />} />
-        <Route path="/students" element={<StudentDirectoryPage />} />
-        <Route path="/students/new" element={<StudentFormPage />} />
-        <Route path="/students/:id" element={<StudentProfilePage />} />
-        <Route path="/students/:id/edit" element={<StudentFormPage />} />
-        <Route path="/classes" element={<ModuleNotice title="Classes" />} />
-        <Route path="/attendance" element={<ModuleNotice title="Attendance" />} />
-        <Route path="/subjects" element={<SubjectAndResult />} />
-        <Route
-          path="/reports"
-          element={<ModuleNotice title="Reports & Analytics" />}
-        />
-        <Route path="/users" element={<ModuleNotice title="User Management" />} />
-        <Route path="*" element={<Navigate to="/students" replace />} />
-      </Routes>
-    </SidebarLayout>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/*"
+        element={
+          <SidebarLayout>
+            <Routes>
+              <Route path="/" element={<Navigate to="/students" replace />} />
+              <Route
+                path="/dashboard"
+                element={<ModuleNotice title="Dashboard" />}
+              />
+              <Route path="/students" element={<StudentDirectoryPage />} />
+              <Route path="/students/new" element={<StudentFormPage />} />
+              <Route path="/students/:id" element={<StudentProfilePage />} />
+              <Route path="/students/:id/edit" element={<StudentFormPage />} />
+              <Route
+                path="/classes"
+                element={<ModuleNotice title="Classes" />}
+              />
+              <Route
+                path="/attendance"
+                element={<ModuleNotice title="Attendance" />}
+              />
+              <Route path="/subjects" element={<SubjectAndResult />} />
+              <Route
+                path="/reports"
+                element={<ModuleNotice title="Reports & Analytics" />}
+              />
+              <Route
+                path="/users"
+                element={<ModuleNotice title="User Management" />}
+              />
+              <Route path="*" element={<Navigate to="/students" replace />} />
+            </Routes>
+          </SidebarLayout>
+        }
+      />
+    </Routes>
   );
 }
