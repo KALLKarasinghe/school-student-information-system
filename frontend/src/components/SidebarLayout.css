@@ -17,14 +17,52 @@
   top: 0;
   height: 100vh;
   z-index: 40;
+  transition: width 0.2s ease, padding 0.2s ease, opacity 0.15s ease;
+  overflow: hidden;
+}
+
+.sis-sidebar.is-collapsed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .sis-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 2px 8px 18px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 18px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sis-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sis-sidebar-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--sis-sidebar-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sis-sidebar-close-btn:hover {
+  background-color: var(--sis-sidebar-hover);
+  color: #ffffff;
 }
 
 .sis-brand-badge {
@@ -352,6 +390,18 @@
     bottom: 0;
     transform: translateX(-100%);
     transition: transform 0.2s ease;
+  }
+
+  .sis-sidebar.is-collapsed {
+    width: 256px;
+    padding: 20px 14px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sis-sidebar-close-btn,
+  .sis-desktop-sidebar-toggle {
+    display: none;
   }
 
   .sis-sidebar.is-open {

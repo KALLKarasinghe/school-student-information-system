@@ -2,8 +2,8 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { SidebarLayout } from "../components/SidebarLayout";
 import Login from "../pages/Login";
 import { StudentDirectoryPage } from "../pages/StudentDirectoryPage";
-import { StudentFormPage } from "../pages/StudentFormPage";
 import { StudentProfilePage } from "../pages/StudentProfilePage";
+import AddEditStudent from "../pages/Students/addeditStudent";
 import SubjectAndResult from "../pages/Subject & Result/SubjectAndResult";
 
 function ModuleNotice({ title }) {
@@ -48,16 +48,12 @@ export function AppRoutes() {
                 element={<ModuleNotice title="Dashboard" />}
               />
               <Route path="/students" element={<StudentDirectoryPage />} />
-              <Route path="/students/new" element={<StudentFormPage />} />
+              <Route path="/students/new" element={<AddEditStudent />} />
               <Route path="/students/:id" element={<StudentProfilePage />} />
-              <Route path="/students/:id/edit" element={<StudentFormPage />} />
+              <Route path="/students/:id/edit" element={<AddEditStudent />} />
               <Route
                 path="/classes"
                 element={<ModuleNotice title="Classes" />}
-              />
-              <Route
-                path="/attendance"
-                element={<ModuleNotice title="Attendance" />}
               />
               <Route path="/subjects" element={<SubjectAndResult />} />
               <Route
