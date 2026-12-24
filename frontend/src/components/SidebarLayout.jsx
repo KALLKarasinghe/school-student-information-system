@@ -59,6 +59,12 @@ export function SidebarLayout({ children }) {
 
   const currentUser = useMemo(() => getCurrentUser(), []);
   const headerTitle = useMemo(() => {
+    if (
+      location.pathname === "/students/new" ||
+      /^\/students\/[^/]+\/edit$/.test(location.pathname)
+    ) {
+      return "Add / Edit Student";
+    }
     const matched = Object.keys(PAGE_TITLES).find((prefix) =>
       location.pathname.startsWith(prefix)
     );

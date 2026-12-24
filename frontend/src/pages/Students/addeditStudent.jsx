@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { studentService } from "../../services/StudentService";
 import "./addeditStudent.css";
 
 const DEFAULT_FORM_VALUES = {
@@ -20,9 +22,9 @@ const DEFAULT_FORM_VALUES = {
   mediumOfInstruction: "English Medium",
 };
 
-const GENDER_OPTIONS = ["Male", "Female", "Other"];
+const GENDER_OPTIONS = ["Male", "Female"];
 
-const RELATIONSHIP_OPTIONS = ["Father", "Mother", "Legal Guardian", "Other"];
+const RELATIONSHIP_OPTIONS = ["Father", "Mother", "Legal Guardian"];
 
 const GRADE_OPTIONS = [
   "Grade 6",
@@ -37,14 +39,14 @@ const GRADE_OPTIONS = [
 
 const CLASS_SECTION_OPTIONS = [
   "Science A",
-  "Science B",
-  "Commerce A",
-  "Arts A",
+  "Commerce B",
+  "Arts C",
   "Section A",
   "Section B",
+  "Section C",
 ];
 
-const ENROLLMENT_STATUS_OPTIONS = ["Active", "Inactive", "Transferred", "Graduated"];
+const ENROLLMENT_STATUS_OPTIONS = ["Active", "Inactive", "Transferred"];
 
 const MEDIUM_OPTIONS = ["English Medium", "Sinhala Medium", "Tamil Medium"];
 
@@ -130,15 +132,141 @@ function validateForm(values) {
   return nextErrors;
 }
 
+function generateNextStudentId(students) {
+  const maxSeq = students.reduce((max, s) => {
+    const match = (s.admissionNo || "").match(/(\d+)$/);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 149);
+  return `SH-2026-${String(maxSeq + 1).padStart(4, "0")}`;
+}
+
+/**
+ * Builds a Django REST Framework compatible snake_case payload
+ * ready for POST /api/students/ and PUT /api/students/{id}/.
+ */
+function buildDjangoStudentPayload(values) {
+  const trimmedFullName = values.fullName.trim();
+  const nameParts = trimmedFullName.split(/\s+/);
+  const firstName = nameParts[0] || "";
+  const lastName = nameParts.slice(1).join(" ") || "-";
+
+  return {
+    admission_no: values.studentId,
+    full_name: trimmedFullName,
+    first_name: firstName,
+    last_name: lastName,
+    date_of_birth: values.dateOfBirth,
+    gender: values.gender,
+    birth_certificate_no: values.birthCertOrNic.trim() || null,
+    student_email: values.studentEmail.trim() || null,
+    address: values.residentialAddress.trim(),
+    guardian_name: values.guardianFullName.trim(),
+    guardian_relationship: values.relationship,
+    guardian_phone: values.primaryMobile.trim(),
+    guardian_nic: values.guardianNic.trim(),
+    grade: values.grade,
+    section: values.classSection,
+    status: values.enrollmentStatus,
+    admission_date: values.admissionDate,
+    medium_of_instruction: values.mediumOfInstruction,
+  };
+}
+
 function AddEditStudent({ initialData = null, onSave, onCancel }) {
-  const isEditMode = Boolean(initialData);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const isEditMode = Boolean(id || initialData);
+  const redirectTimerRef = useRef(null);
 
   const [formData, setFormData] = useState(() =>
     initialData ? { ...DEFAULT_FORM_VALUES, ...initialData } : DEFAULT_FORM_VALUES
   );
   const [errors, setErrors] = useState({});
+  const [loadingRecord, setLoadingRecord] = useState(Boolean(id));
   const [submitting, setSubmitting] = useState(false);
   const [notification, setNotification] = useState(null);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadStudentData() {
+      if (id) {
+        setLoadingRecord(true);
+        try {
+          const student = await studentService.getStudentById(id);
+          if (!active) return;
+          if (!student) {
+            setNotification({
+              type: "error",
+              message: `No student record found for ID "${id}".`,
+            });
+          } else {
+            setFormData((prev) => ({
+              ...prev,
+              studentId: student.admissionNo || prev.studentId,
+              fullName: student.fullName === "Unnamed Student" ? "" : student.fullName,
+              dateOfBirth: student.dateOfBirth || prev.dateOfBirth,
+              gender: student.gender || prev.gender,
+              residentialAddress: student.address || "",
+              guardianFullName: student.guardianName || "",
+              primaryMobile: student.guardianContact || "",
+              grade: student.grade || prev.grade,
+              classSection: student.section || prev.classSection,
+              enrollmentStatus: student.status || prev.enrollmentStatus,
+            }));
+          }
+        } catch (err) {
+          if (active) {
+            setNotification({
+              type: "error",
+              message: err?.message || "Failed to load student details.",
+            });
+          }
+        } finally {
+          if (active) setLoadingRecord(false);
+        }
+        return;
+      }
+
+      if (!initialData) {
+        try {
+          const allStudents = await studentService.listStudents();
+          if (!active) return;
+          setFormData((prev) => ({
+            ...prev,
+            studentId: generateNextStudentId(allStudents),
+          }));
+        } catch {
+          // Keep default ID if listing fails
+        }
+      }
+    }
+
+    loadStudentData();
+    return () => {
+      active = false;
+    };
+  }, [id, initialData]);
+
+  const sectionOptions = CLASS_SECTION_OPTIONS.includes(formData.classSection)
+    ? CLASS_SECTION_OPTIONS
+    : [formData.classSection, ...CLASS_SECTION_OPTIONS];
+
+  const genderOptions = GENDER_OPTIONS.includes(formData.gender)
+    ? GENDER_OPTIONS
+    : [formData.gender, ...GENDER_OPTIONS];
+
+  const statusOptions = ENROLLMENT_STATUS_OPTIONS.includes(formData.enrollmentStatus)
+    ? ENROLLMENT_STATUS_OPTIONS
+    : [formData.enrollmentStatus, ...ENROLLMENT_STATUS_OPTIONS];
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -161,7 +289,7 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
       onCancel();
       return;
     }
-    setFormData(initialData ? { ...DEFAULT_FORM_VALUES, ...initialData } : DEFAULT_FORM_VALUES);
+    navigate("/students");
   };
 
   const handleSubmit = async (event) => {
@@ -179,41 +307,33 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
       return;
     }
 
-    const payload = {
-      admission_number: formData.studentId,
-      full_name: formData.fullName.trim(),
-      date_of_birth: formData.dateOfBirth,
-      gender: formData.gender,
-      birth_certificate_or_nic: formData.birthCertOrNic.trim(),
-      student_email: formData.studentEmail.trim(),
-      residential_address: formData.residentialAddress.trim(),
-      guardian_name: formData.guardianFullName.trim(),
-      relationship: formData.relationship,
-      guardian_phone: formData.primaryMobile.trim(),
-      guardian_nic: formData.guardianNic.trim(),
-      grade: formData.grade,
-      class_section: formData.classSection,
-      enrollment_status: formData.enrollmentStatus,
-      admission_date: formData.admissionDate,
-      medium_of_instruction: formData.mediumOfInstruction,
-    };
+    const djangoPayload = buildDjangoStudentPayload(formData);
 
     setSubmitting(true);
     try {
       if (onSave) {
-        await onSave(payload);
-        setNotification({
-          type: "success",
-          message: isEditMode
-            ? `Student "${payload.full_name}" updated successfully.`
-            : `Student "${payload.full_name}" registered successfully.`,
-        });
+        await onSave(djangoPayload);
+      } else if (id) {
+        await studentService.updateStudent(id, djangoPayload);
       } else {
-        setNotification({
-          type: "info",
-          message: `Form validated for "${payload.full_name}" (${payload.admission_number}). Connect the Django REST API endpoint to save this record to the database.`,
-        });
+        await studentService.createStudent(djangoPayload);
       }
+
+      const modeSuffix = studentService.isMockMode
+        ? " (saved in local preview — Django API not connected yet)"
+        : "";
+
+      setNotification({
+        type: "success",
+        message: isEditMode
+          ? `Student "${djangoPayload.full_name}" (${djangoPayload.admission_no}) updated successfully${modeSuffix}. Redirecting to Student Directory...`
+          : `Student "${djangoPayload.full_name}" (${djangoPayload.admission_no}) registered successfully${modeSuffix}. Redirecting to Student Directory...`,
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      redirectTimerRef.current = setTimeout(() => {
+        navigate("/students");
+      }, 1400);
     } catch (err) {
       setNotification({
         type: "error",
@@ -226,9 +346,46 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
 
   const todayIso = new Date().toISOString().split("T")[0];
 
+  if (loadingRecord) {
+    return (
+      <div className="aes-page">
+        <div className="aes-container">
+          <div className="aes-card" style={{ textAlign: "center", padding: "40px 24px" }}>
+            Loading student details...
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="aes-page">
       <div className="aes-container">
+        <div className="aes-topbar">
+          <button
+            type="button"
+            className="aes-back-btn"
+            onClick={handleCancel}
+            aria-label="Back to Student Directory"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Add / Edit Student</span>
+          </button>
+        </div>
+
         <header className="aes-header">
           <div>
             <h1 className="aes-title">
@@ -314,7 +471,7 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
                   onChange={handleChange}
                   onBlur={handleBlur}
                 >
-                  {GENDER_OPTIONS.map((option) => (
+                  {genderOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
@@ -513,7 +670,7 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
                   onChange={handleChange}
                   onBlur={handleBlur}
                 >
-                  {CLASS_SECTION_OPTIONS.map((option) => (
+                  {sectionOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
@@ -536,7 +693,7 @@ function AddEditStudent({ initialData = null, onSave, onCancel }) {
                   onChange={handleChange}
                   onBlur={handleBlur}
                 >
-                  {ENROLLMENT_STATUS_OPTIONS.map((option) => (
+                  {statusOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>

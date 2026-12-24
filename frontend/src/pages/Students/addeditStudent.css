@@ -35,8 +35,40 @@
 }
 
 .aes-container {
-  max-width: 820px;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
+}
+
+/* ---------- Top Back Navigation ---------- */
+.aes-topbar {
+  margin-bottom: 14px;
+}
+
+.aes-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary);
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.aes-back-btn:hover {
+  background-color: var(--primary-container);
+  color: var(--primary-hover);
+}
+
+.aes-back-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ---------- Page Header ---------- */
