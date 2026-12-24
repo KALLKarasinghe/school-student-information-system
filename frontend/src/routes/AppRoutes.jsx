@@ -56,10 +56,6 @@ export function AppRoutes() {
                 path="/classes"
                 element={<ModuleNotice title="Classes" />}
               />
-              <Route
-                path="/attendance"
-                element={<ModuleNotice title="Attendance" />}
-              />
               <Route path="/subjects" element={<SubjectAndResult />} />
               <Route
                 path="/reports"
