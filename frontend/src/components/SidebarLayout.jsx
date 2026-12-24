@@ -52,6 +52,7 @@ function getCurrentUser() {
  * and responsive mobile drawer.
  */
 export function SidebarLayout({ children }) {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showNotice, setShowNotice] = useState(false);
   const location = useLocation();
@@ -113,15 +114,31 @@ export function SidebarLayout({ children }) {
       )}
 
       {/* Deep Navy Sidebar */}
-      <aside className={`sis-sidebar ${mobileOpen ? "is-open" : ""}`}>
+      <aside
+        className={`sis-sidebar ${mobileOpen ? "is-open" : ""} ${
+          sidebarOpen ? "" : "is-collapsed"
+        }`}
+      >
         <div className="sis-sidebar-brand">
-          <div className="sis-brand-badge">
-            <span className="material-symbols-outlined">school</span>
+          <div className="sis-brand-group">
+            <div className="sis-brand-badge">
+              <span className="material-symbols-outlined">school</span>
+            </div>
+            <div>
+              <div className="sis-brand-title">School Hub</div>
+              <div className="sis-brand-subtitle">SIS Admin Portal</div>
+            </div>
           </div>
-          <div>
-            <div className="sis-brand-title">School Hub</div>
-            <div className="sis-brand-subtitle">SIS Admin Portal</div>
-          </div>
+
+          <button
+            type="button"
+            className="sis-sidebar-close-btn"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+            title="Close sidebar"
+          >
+            <span className="material-symbols-outlined">chevron_left</span>
+          </button>
         </div>
 
         <nav className="sis-sidebar-nav" aria-label="Primary navigation">
@@ -156,6 +173,18 @@ export function SidebarLayout({ children }) {
       <div className="sis-content-wrapper">
         <header className="sis-top-header">
           <div className="sis-header-left">
+            <button
+              type="button"
+              className="sis-icon-btn sis-desktop-sidebar-toggle"
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+              aria-expanded={sidebarOpen}
+              title={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            >
+              <span className="material-symbols-outlined">
+                {sidebarOpen ? "menu_open" : "menu"}
+              </span>
+            </button>
             <h2 className="sis-header-title">{headerTitle}</h2>
           </div>
 
