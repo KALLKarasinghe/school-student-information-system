@@ -33,7 +33,7 @@ function EyeIcon({ visible }) {
 }
 
 export default function Login() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -51,12 +51,12 @@ export default function Login() {
 
   function validateForm() {
     const errors = {};
-    const trimmedUsername = username.trim();
+    const trimmedEmail = email.trim();
 
-    if (!trimmedUsername) {
-      errors.username = "Enter your username or email.";
-    } else if (trimmedUsername.includes("@") && !isValidEmail(trimmedUsername)) {
-      errors.username = "Enter a valid email address.";
+    if (!trimmedEmail) {
+      errors.email = "Enter your email address.";
+    } else if (!isValidEmail(trimmedEmail)) {
+      errors.email = "Enter a valid email address.";
     }
 
     if (!password) {
@@ -77,7 +77,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      await login({ username: username.trim(), password, rememberMe });
+      await login({ username: email.trim(), password, rememberMe });
     } catch (error) {
       setAlert({
         message:
@@ -102,11 +102,13 @@ export default function Login() {
     <main className="login-page">
       <section className="brand-panel" aria-label="Student Information System">
         <div className="brand-panel__inner">
-          <a className="brand" href="/" aria-label="Student Information System home">
+          <a className="brand" href="/" aria-label="School Hub home">
             <BrandMark />
             <span className="brand__text">
-              <span className="brand__name">Student Information System</span>
-              <span className="brand__tagline">A clearer view of every student</span>
+              <span className="brand__name">School Hub</span>
+              <span className="brand__tagline">
+                Student Information Management System
+              </span>
             </span>
           </a>
 
@@ -116,16 +118,16 @@ export default function Login() {
               One record for every student, <span>always up to date.</span>
             </h1>
             <p className="brand-panel__description">
-              Manage student information with confidence. Keep records, attendance
-              and academic progress together in one trusted place.
+              Manage student records, attendance, and academic results in one
+              trusted place, with secure access shaped around each school role.
             </p>
           </div>
 
           <div className="brand-stats" aria-label="System at a glance">
             <div className="brand-stats__item">
-              <strong>3</strong>
+              <strong>4</strong>
               <span>roles</span>
-              <small>Admin, teacher, office staff</small>
+              <small>Admin, principal, teachers, staff</small>
             </div>
             <div className="brand-stats__item">
               <strong>1</strong>
@@ -143,11 +145,6 @@ export default function Login() {
 
       <section className="signin-panel" aria-labelledby="signin-title">
         <div className="signin-panel__content">
-          <div className="mobile-brand" aria-hidden="true">
-            <BrandMark />
-            <span>Student Information System</span>
-          </div>
-
           <div className="signin-heading">
             <p className="eyebrow signin-heading__eyebrow">Your school workspace</p>
             <h2 id="signin-title">Sign in</h2>
@@ -166,13 +163,19 @@ export default function Login() {
 
           <form className="signin-form" onSubmit={handleSubmit} noValidate>
             <FormInput
-              id="username"
-              label="Username or email"
-              autoComplete="username"
-              placeholder="e.g. n.perera or name@school.edu"
-              value={username}
-              onChange={updateField(setUsername, "username")}
-              error={fieldErrors.username}
+              id="email"
+              label="Email Address"
+              autoComplete="email"
+              placeholder="anoma.ratnayake@schoolhub.lk"
+              value={email}
+              onChange={updateField(setEmail, "email")}
+              error={fieldErrors.email}
+              leadingIcon={
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+              }
             />
 
             <FormInput
@@ -184,6 +187,12 @@ export default function Login() {
               value={password}
               onChange={updateField(setPassword, "password")}
               error={fieldErrors.password}
+              leadingIcon={
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="10" width="16" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+                </svg>
+              }
               action={
                 <button
                   className="password-toggle"
@@ -221,12 +230,11 @@ export default function Login() {
           </form>
 
           <p className="signin-note">
-            After signing in, you’ll be taken to your school workspace. Access is
-            matched to your role.
+            Role-based access enabled for Administrators, Principals, Class
+            Teachers, and Data Entry Staff.
           </p>
           <p className="security-note">
-            <span aria-hidden="true">⌑</span>
-            Your school account is private and secure.
+            School Hub SIS · Academic Year 2026 · React &amp; Django REST
           </p>
         </div>
       </section>
