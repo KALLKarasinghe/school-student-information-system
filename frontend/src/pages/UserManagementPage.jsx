@@ -1,5 +1,14 @@
-import { useMemo, useState } from "react";
-import { MOCK_USERS, USER_ROLES, USER_STATUSES } from "../data/mockUsers";
+import { useEffect, useMemo, useState } from "react";
+import { InviteUserModal } from "../components/InviteUserModal";
+import { ManageUserModal } from "../components/ManageUserModal";
+import { USER_ROLES, USER_STATUSES } from "../data/mockUsers";
+import {
+  deleteUser,
+  fetchUsers,
+  inviteUser,
+  resendUserInvite,
+  updateUser,
+} from "../services/userService";
 import "./UserManagementPage.css";
 
 function getRoleTone(role) {
@@ -24,17 +33,40 @@ function getStatusTone(status) {
   }
 }
 
-/**
- * User Management page:
- * - Part 1: School Hub header and responsive Staff & System Accounts table
- * - Part 2: Live search (name/email), Role & Status filters, and empty state
- * (Invite/Manage modals & Resend Invite feedback will be added in Part 3.)
- */
 export function UserManagementPage() {
-  const [users] = useState(MOCK_USERS);
+  const [users, setUsers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRole, setSelectedRole] = useState("ALL");
   const [selectedStatus, setSelectedStatus] = useState("ALL");
+  const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [managedUser, setManagedUser] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchUsers()
+      .then((data) => {
+        if (active) {
+          setUsers(data);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
@@ -60,10 +92,50 @@ export function UserManagementPage() {
     });
   }, [users, searchQuery, selectedRole, selectedStatus]);
 
+  const existingEmails = useMemo(
+    () => users.map((user) => user.email.toLowerCase()),
+    [users]
+  );
+
+  function showToast(message, tone = "success") {
+    setToast({ message, tone });
+  }
+
   function handleResetFilters() {
     setSearchQuery("");
     setSelectedRole("ALL");
     setSelectedStatus("ALL");
+  }
+
+  async function handleInviteSubmit(payload) {
+    const createdUser = await inviteUser(payload, users);
+    setUsers((prev) => [createdUser, ...prev]);
+    setIsInviteOpen(false);
+    showToast(`Invitation sent to ${createdUser.email}.`);
+  }
+
+  async function handleSaveUser(userId, updates) {
+    await updateUser(userId, updates);
+    setUsers((prev) =>
+      prev.map((user) =>
+        user.id === userId ? { ...user, ...updates } : user
+      )
+    );
+    const updatedName = managedUser?.fullName || "staff member";
+    setManagedUser(null);
+    showToast(`Updated account settings for ${updatedName}.`);
+  }
+
+  async function handleRemoveUser(user) {
+    await deleteUser(user.id);
+    setUsers((prev) => prev.filter((item) => item.id !== user.id));
+    setManagedUser(null);
+    showToast(`Removed ${user.fullName} from staff accounts.`, "info");
+  }
+
+  async function handleResendInvite(user) {
+    await resendUserInvite(user);
+    showToast(`Invitation resent to ${user.email}.`);
   }
 
   return (
@@ -92,8 +164,7 @@ export function UserManagementPage() {
         <button
           type="button"
           className="um-btn-primary"
-          disabled
-          title="Invite User modal coming in Part 3"
+          onClick={() => setIsInviteOpen(true)}
         >
           <span className="material-symbols-outlined" aria-hidden="true">
             person_add
@@ -101,6 +172,30 @@ export function UserManagementPage() {
           <span>Invite User</span>
         </button>
       </div>
+
+      {/* Feedback Toast */}
+      {toast && (
+        <div
+          className={`um-toast um-toast-${toast.tone}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {toast.tone === "info" ? "info" : "check_circle"}
+          </span>
+          <span className="um-toast-message">{toast.message}</span>
+          <button
+            type="button"
+            className="um-toast-close"
+            onClick={() => setToast(null)}
+            aria-label="Dismiss notification"
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">
+              close
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* Search & Filter Bar */}
       <section className="um-filter-card" aria-label="Filter staff accounts">
@@ -176,7 +271,11 @@ export function UserManagementPage() {
 
       {/* Staff Accounts Table */}
       <section className="um-table-card" aria-label="Staff and system accounts">
-        {filteredUsers.length === 0 ? (
+        {isLoading ? (
+          <div className="um-empty-state" role="status">
+            <p className="um-empty-desc">Loading staff accounts...</p>
+          </div>
+        ) : filteredUsers.length === 0 ? (
           <div className="um-empty-state" role="status">
             <div className="um-empty-icon" aria-hidden="true">
               <span className="material-symbols-outlined">person_search</span>
@@ -186,13 +285,15 @@ export function UserManagementPage() {
               Try adjusting your search query or clearing the role and status
               filters.
             </p>
-            <button
-              type="button"
-              className="um-btn-secondary"
-              onClick={handleResetFilters}
-            >
-              Reset filters
-            </button>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="um-btn-secondary"
+                onClick={handleResetFilters}
+              >
+                Reset filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="um-table-scroll">
@@ -241,14 +342,24 @@ export function UserManagementPage() {
                       </span>
                     </td>
                     <td className="um-col-right">
-                      <button
-                        type="button"
-                        className="um-action-btn"
-                        disabled
-                        title="Interactive actions coming in Part 3"
-                      >
-                        {user.status === "Pending" ? "Resend Invite" : "Manage"}
-                      </button>
+                      <div className="um-row-actions">
+                        {user.status === "Pending" && (
+                          <button
+                            type="button"
+                            className="um-action-btn"
+                            onClick={() => handleResendInvite(user)}
+                          >
+                            Resend Invite
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className={`um-action-btn ${user.status === "Pending" ? "um-action-secondary" : ""}`}
+                          onClick={() => setManagedUser(user)}
+                        >
+                          Manage
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -257,6 +368,23 @@ export function UserManagementPage() {
           </div>
         )}
       </section>
+
+      {isInviteOpen && (
+        <InviteUserModal
+          existingEmails={existingEmails}
+          onClose={() => setIsInviteOpen(false)}
+          onInvite={handleInviteSubmit}
+        />
+      )}
+
+      {managedUser && (
+        <ManageUserModal
+          user={managedUser}
+          onClose={() => setManagedUser(null)}
+          onSave={handleSaveUser}
+          onRemove={handleRemoveUser}
+        />
+      )}
     </div>
   );
 }
