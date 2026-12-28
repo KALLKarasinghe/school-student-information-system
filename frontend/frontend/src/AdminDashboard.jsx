@@ -1,45 +1,46 @@
 import React, { useState, useEffect } from "react";
+import "./AdminDashboard.css";
 
 // Django backend base URL eka
 const API_URL = "http://127.0.0.1:8000/api";
 
-// --- REUSABLE DASHBOARD LAYOUT SHELL (Sidebar + Top Navbar + Main Area) ---
+// --- REUSABLE DASHBOARD LAYOUT SHELL ---
 function DashboardLayout({ activeTab, setActiveTab, studentCount, courseCount, children }) {
   return (
-    <div style={styles.shell}>
-      {/* Sidebar Navigation */}
-      <aside style={styles.sidebar}>
-        <h2 style={styles.logo}>SIS Admin</h2>
-        <nav style={styles.navList}>
+    <div className="dashboard-shell">
+      <aside className="sidebar">
+        <h2 className="sidebar-logo">SIS Admin</h2>
+        <nav className="nav-list">
           <button
-            style={activeTab === "overview" ? styles.activeNavBtn : styles.navBtn}
+            className={`nav-btn ${activeTab === "overview" ? "active" : ""}`}
             onClick={() => setActiveTab("overview")}
           >
-            Overview
+            <span>Overview</span>
           </button>
           <button
-            style={activeTab === "students" ? styles.activeNavBtn : styles.navBtn}
+            className={`nav-btn ${activeTab === "students" ? "active" : ""}`}
             onClick={() => setActiveTab("students")}
           >
-            Students ({studentCount})
+            <span>Students</span>
+            <span className="nav-count">{studentCount}</span>
           </button>
           <button
-            style={activeTab === "subjects" ? styles.activeNavBtn : styles.navBtn}
+            className={`nav-btn ${activeTab === "subjects" ? "active" : ""}`}
             onClick={() => setActiveTab("subjects")}
           >
-            Subjects ({courseCount})
+            <span>Subjects</span>
+            <span className="nav-count">{courseCount}</span>
           </button>
         </nav>
       </aside>
 
-      {/* Right Side: Top Navbar + Main Content */}
-      <div style={styles.mainWrapper}>
-        <header style={styles.topNavbar}>
-          <h3 style={{ margin: 0, textTransform: "capitalize" }}>{activeTab} Dashboard</h3>
-          <div style={styles.adminBadge}>Admin User</div>
+      <div className="main-wrapper">
+        <header className="top-navbar">
+          <h3 className="page-title">{activeTab} Dashboard</h3>
+          <div className="admin-badge">Admin User</div>
         </header>
 
-        <main style={styles.mainContent}>{children}</main>
+        <main className="main-content">{children}</main>
       </div>
     </div>
   );
@@ -47,28 +48,22 @@ function DashboardLayout({ activeTab, setActiveTab, studentCount, courseCount, c
 
 // --- MAIN ADMIN DASHBOARD COMPONENT ---
 export default function AdminDashboard() {
-  // Active tab state ('overview', 'students', 'subjects')
   const [activeTab, setActiveTab] = useState("overview");
-
-  // Backend data states
   const [students, setStudents] = useState([]);
   const [courses, setCourses] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Recent activity log (aluth actions karaddi meka auto update wenawa)
   const [activities, setActivities] = useState([
     "System initialized and connected to API",
     "Loaded student and subject records",
   ]);
 
-  // Form states
   const [newStudent, setNewStudent] = useState({ name: "", email: "", course: "" });
   const [newCourse, setNewCourse] = useState({ code: "", title: "" });
 
-  // Helper function: Recent activity list ekata aluth item ekak danna
   const logActivity = (message) => {
-    setActivities((prev) => [message, ...prev].slice(0, 5)); // Anthima 5 witharak thiyagannawa
+    setActivities((prev) => [message, ...prev].slice(0, 5));
   };
 
   useEffect(() => {
@@ -169,14 +164,12 @@ export default function AdminDashboard() {
     }
   };
 
-  // Search filter logic
   const filteredStudents = students.filter(
     (s) =>
       s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       s.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Unique classes ganana calculate karanawa (students la inna courses anuwa)
   const totalClasses = new Set(students.map((s) => s.course).filter(Boolean)).size;
 
   return (
@@ -186,62 +179,49 @@ export default function AdminDashboard() {
       studentCount={students.length}
       courseCount={courses.length}
     >
-      {/* TAB 1: OVERVIEW (KPI Cards + Quick Actions + Recent Activity) */}
+      {/* TAB 1: OVERVIEW */}
       {activeTab === "overview" && (
         <div>
-          {/* Summary KPI Stat Cards */}
-          <div style={styles.kpiGrid}>
-            <div style={styles.kpiCard}>
-              <span style={styles.kpiLabel}>Total Students</span>
-              <h2 style={styles.kpiValue}>{students.length}</h2>
+          <div className="kpi-grid">
+            <div className="kpi-card">
+              <span className="kpi-label">Total Students</span>
+              <h2 className="kpi-value">{students.length}</h2>
             </div>
-            <div style={styles.kpiCard}>
-              <span style={styles.kpiLabel}>Total Classes</span>
-              <h2 style={styles.kpiValue}>{totalClasses || courses.length}</h2>
+            <div className="kpi-card green">
+              <span className="kpi-label">Total Classes</span>
+              <h2 className="kpi-value">{totalClasses || courses.length}</h2>
             </div>
-            <div style={styles.kpiCard}>
-              <span style={styles.kpiLabel}>Active Subjects</span>
-              <h2 style={styles.kpiValue}>{courses.length}</h2>
+            <div className="kpi-card purple">
+              <span className="kpi-label">Active Subjects</span>
+              <h2 className="kpi-value">{courses.length}</h2>
             </div>
-            <div style={styles.kpiCard}>
-              <span style={styles.kpiLabel}>Avg. Attendance</span>
-              <h2 style={styles.kpiValue}>92%</h2>
+            <div className="kpi-card amber">
+              <span className="kpi-label">Avg. Attendance</span>
+              <h2 className="kpi-value">92%</h2>
             </div>
           </div>
 
-          {/* Quick-Action Shortcuts & Recent Activity */}
-          <div style={styles.twoColGrid}>
-            {/* Quick Actions */}
-            <div style={styles.panel}>
-              <h4 style={styles.panelTitle}>Quick Actions</h4>
-              <div style={styles.quickActionRow}>
-                <button
-                  style={styles.primaryBtn}
-                  onClick={() => setActiveTab("students")}
-                >
+          <div className="two-col-grid">
+            <div className="panel">
+              <h4 className="panel-title">Quick Actions</h4>
+              <div className="quick-action-row">
+                <button className="btn btn-primary" onClick={() => setActiveTab("students")}>
                   + Add Student
                 </button>
-                <button
-                  style={styles.secondaryBtn}
-                  onClick={() => setActiveTab("students")}
-                >
+                <button className="btn btn-secondary" onClick={() => setActiveTab("students")}>
                   View Directory
                 </button>
-                <button
-                  style={styles.secondaryBtn}
-                  onClick={() => setActiveTab("subjects")}
-                >
+                <button className="btn btn-secondary" onClick={() => setActiveTab("subjects")}>
                   Manage Subjects
                 </button>
               </div>
             </div>
 
-            {/* Recent Activity */}
-            <div style={styles.panel}>
-              <h4 style={styles.panelTitle}>Recent Activity</h4>
-              <ul style={styles.activityList}>
+            <div className="panel">
+              <h4 className="panel-title">Recent Activity</h4>
+              <ul className="activity-list">
                 {activities.map((item, index) => (
-                  <li key={index} style={styles.activityItem}>
+                  <li key={index} className="activity-item">
                     • {item}
                   </li>
                 ))}
@@ -251,18 +231,18 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 2: STUDENTS MANAGEMENT */}
+      {/* TAB 2: STUDENTS */}
       {activeTab === "students" && (
         <div>
-          <form onSubmit={handleAddStudent} style={styles.panel}>
-            <h4 style={styles.panelTitle}>Add New Student</h4>
-            <div style={styles.inputRow}>
+          <form onSubmit={handleAddStudent} className="panel">
+            <h4 className="panel-title">Add New Student</h4>
+            <div className="input-row">
               <input
                 type="text"
                 placeholder="Student Name"
                 value={newStudent.name}
                 onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })}
-                style={styles.input}
+                className="form-input"
                 required
               />
               <input
@@ -270,7 +250,7 @@ export default function AdminDashboard() {
                 placeholder="Email Address"
                 value={newStudent.email}
                 onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })}
-                style={styles.input}
+                className="form-input"
                 required
               />
               <input
@@ -278,52 +258,50 @@ export default function AdminDashboard() {
                 placeholder="Class / Subject Code"
                 value={newStudent.course}
                 onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })}
-                style={styles.input}
+                className="form-input"
               />
-              <button type="submit" style={styles.primaryBtn}>
+              <button type="submit" className="btn btn-primary">
                 Add Student
               </button>
             </div>
           </form>
 
-          {/* Search Bar */}
           <input
             type="text"
             placeholder="Search student directory by name or email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            style={{ ...styles.input, width: "100%", margin: "15px 0", boxSizing: "border-box" }}
+            className="form-input search-input"
           />
 
-          {/* Students Table */}
-          <div style={styles.panel}>
+          <div className="panel">
             {loading ? (
               <p>Loading students...</p>
             ) : (
-              <table style={styles.table}>
+              <table className="data-table">
                 <thead>
                   <tr>
-                    <th style={styles.th}>Name</th>
-                    <th style={styles.th}>Email</th>
-                    <th style={styles.th}>Class / Subject</th>
-                    <th style={styles.th}>Action</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Class / Subject</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredStudents.length === 0 ? (
                     <tr>
-                      <td colSpan="4" style={styles.td}>No students found.</td>
+                      <td colSpan="4">No students found.</td>
                     </tr>
                   ) : (
                     filteredStudents.map((student) => (
                       <tr key={student.id}>
-                        <td style={styles.td}>{student.name}</td>
-                        <td style={styles.td}>{student.email}</td>
-                        <td style={styles.td}>{student.course || "-"}</td>
-                        <td style={styles.td}>
+                        <td>{student.name}</td>
+                        <td>{student.email}</td>
+                        <td>{student.course || "-"}</td>
+                        <td>
                           <button
                             onClick={() => handleDeleteStudent(student.id, student.name)}
-                            style={styles.deleteBtn}
+                            className="btn btn-danger"
                           >
                             Delete
                           </button>
@@ -338,18 +316,18 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 3: SUBJECTS / COURSES MANAGEMENT */}
+      {/* TAB 3: SUBJECTS */}
       {activeTab === "subjects" && (
         <div>
-          <form onSubmit={handleAddCourse} style={{ ...styles.panel, marginBottom: "20px" }}>
-            <h4 style={styles.panelTitle}>Add New Subject</h4>
-            <div style={styles.inputRow}>
+          <form onSubmit={handleAddCourse} className="panel">
+            <h4 className="panel-title">Add New Subject</h4>
+            <div className="input-row">
               <input
                 type="text"
                 placeholder="Subject Code (e.g. CS101)"
                 value={newCourse.code}
                 onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
-                style={styles.input}
+                className="form-input"
                 required
               />
               <input
@@ -357,33 +335,33 @@ export default function AdminDashboard() {
                 placeholder="Subject Title"
                 value={newCourse.title}
                 onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-                style={styles.input}
+                className="form-input"
                 required
               />
-              <button type="submit" style={styles.primaryBtn}>
+              <button type="submit" className="btn btn-primary">
                 Add Subject
               </button>
             </div>
           </form>
 
-          <div style={styles.panel}>
-            <table style={styles.table}>
+          <div className="panel">
+            <table className="data-table">
               <thead>
                 <tr>
-                  <th style={styles.th}>Subject Code</th>
-                  <th style={styles.th}>Subject Title</th>
+                  <th>Subject Code</th>
+                  <th>Subject Title</th>
                 </tr>
               </thead>
               <tbody>
                 {courses.length === 0 ? (
                   <tr>
-                    <td colSpan="2" style={styles.td}>No subjects available.</td>
+                    <td colSpan="2">No subjects available.</td>
                   </tr>
                 ) : (
                   courses.map((course) => (
                     <tr key={course.id}>
-                      <td style={styles.td}>{course.code}</td>
-                      <td style={styles.td}>{course.title}</td>
+                      <td>{course.code}</td>
+                      <td>{course.title}</td>
                     </tr>
                   ))
                 )}
@@ -395,35 +373,3 @@ export default function AdminDashboard() {
     </DashboardLayout>
   );
 }
-
-// Simple inline styles (no external CSS needed)
-const styles = {
-  shell: { display: "flex", minHeight: "100vh", fontFamily: "Arial, sans-serif", background: "#f4f6f8" },
-  sidebar: { width: "220px", background: "#1e293b", color: "#fff", padding: "20px", display: "flex", flexDirection: "column" },
-  logo: { margin: "0 0 30px 0", fontSize: "1.4rem", borderBottom: "1px solid #334155", paddingBottom: "15px" },
-  navList: { display: "flex", flexDirection: "column", gap: "10px" },
-  navBtn: { padding: "10px 15px", textAlign: "left", background: "transparent", color: "#cbd5e1", border: "none", borderRadius: "6px", cursor: "pointer", fontSize: "1rem" },
-  activeNavBtn: { padding: "10px 15px", textAlign: "left", background: "#2563eb", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontSize: "1rem", fontWeight: "bold" },
-  mainWrapper: { flex: 1, display: "flex", flexDirection: "column" },
-  topNavbar: { height: "60px", background: "#fff", borderBottom: "1px solid #e2e8f0", padding: "0 25px", display: "flex", alignItems: "center", justifyContent: "space-between" },
-  adminBadge: { background: "#e0e7ff", color: "#1d4ed8", padding: "6px 12px", borderRadius: "20px", fontSize: "0.85rem", fontWeight: "bold" },
-  mainContent: { padding: "25px", flex: 1 },
-  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "15px", marginBottom: "25px" },
-  kpiCard: { background: "#fff", padding: "20px", borderRadius: "8px", border: "1px solid #e2e8f0" },
-  kpiLabel: { color: "#64748b", fontSize: "0.9rem" },
-  kpiValue: { margin: "10px 0 0", fontSize: "1.8rem", color: "#0f172a" },
-  twoColGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px" },
-  panel: { background: "#fff", padding: "20px", borderRadius: "8px", border: "1px solid #e2e8f0" },
-  panelTitle: { margin: "0 0 15px 0", color: "#1e293b" },
-  quickActionRow: { display: "flex", gap: "10px", flexWrap: "wrap" },
-  activityList: { listStyle: "none", padding: 0, margin: 0 },
-  activityItem: { padding: "8px 0", borderBottom: "1px solid #f1f5f9", color: "#475569", fontSize: "0.95rem" },
-  inputRow: { display: "flex", gap: "10px", flexWrap: "wrap" },
-  input: { padding: "9px 12px", border: "1px solid #cbd5e1", borderRadius: "5px", flex: 1, minWidth: "150px" },
-  primaryBtn: { padding: "9px 16px", background: "#2563eb", color: "#fff", border: "none", borderRadius: "5px", cursor: "pointer" },
-  secondaryBtn: { padding: "9px 16px", background: "#f1f5f9", color: "#1e293b", border: "1px solid #cbd5e1", borderRadius: "5px", cursor: "pointer" },
-  deleteBtn: { padding: "5px 10px", background: "#dc2626", color: "#fff", border: "none", borderRadius: "4px", cursor: "pointer" },
-  table: { width: "100%", borderCollapse: "collapse" },
-  th: { textAlign: "left", padding: "10px", borderBottom: "2px solid #e2e8f0", color: "#475569" },
-  td: { padding: "10px", borderBottom: "1px solid #f1f5f9" },
-};
