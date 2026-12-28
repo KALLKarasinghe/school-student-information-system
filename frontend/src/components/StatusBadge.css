@@ -1,0 +1,33 @@
+.sis-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sis-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.sis-status-badge.is-active {
+  background-color: var(--sis-status-active-bg);
+  color: var(--sis-status-active-text);
+}
+
+.sis-status-badge.is-inactive {
+  background-color: var(--sis-status-inactive-bg);
+  color: var(--sis-status-inactive-text);
+}
+
+.sis-status-badge.is-transferred {
+  background-color: var(--sis-status-transferred-bg);
+  color: var(--sis-status-transferred-text);
+}

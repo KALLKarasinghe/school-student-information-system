@@ -1,0 +1,126 @@
+.sis-profile-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sis-profile-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sis-profile-hero {
+  background-color: var(--sis-surface);
+  border: 1px solid var(--sis-border);
+  border-radius: var(--sis-radius-lg);
+  padding: 24px;
+  box-shadow: var(--sis-shadow-sm);
+}
+
+.sis-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sis-profile-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sis-profile-name-row h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sis-profile-sub-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--sis-text-secondary);
+  font-size: 14px;
+}
+
+.sis-profile-dot {
+  color: var(--sis-text-muted);
+}
+
+.sis-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.sis-detail-card {
+  background-color: var(--sis-surface);
+  border: 1px solid var(--sis-border);
+  border-radius: var(--sis-radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--sis-shadow-sm);
+}
+
+.sis-detail-card h2 {
+  font-size: 16px;
+  font-weight: 700;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--sis-border);
+}
+
+.sis-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.sis-detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.sis-detail-list dt {
+  color: var(--sis-text-secondary);
+  font-weight: 500;
+}
+
+.sis-detail-list dd {
+  margin: 0;
+  color: var(--sis-text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.sis-mono-text {
+  font-family: var(--sis-font-mono);
+}
+
+.sis-profile-state {
+  background-color: var(--sis-surface);
+  border: 1px solid var(--sis-border);
+  border-radius: var(--sis-radius-lg);
+  padding: 48px 24px;
+  text-align: center;
+  max-width: 560px;
+  margin: 32px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sis-profile-error-icon {
+  font-size: 42px;
+  color: var(--sis-text-muted);
+}

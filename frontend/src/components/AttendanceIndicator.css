@@ -1,0 +1,42 @@
+.sis-attendance-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 76px;
+}
+
+.sis-attendance-indicator.is-right {
+  align-items: flex-end;
+}
+
+.sis-attendance-indicator.is-left {
+  align-items: flex-start;
+}
+
+.sis-attendance-pct {
+  font-family: var(--sis-font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sis-text-primary);
+  line-height: 1.2;
+}
+
+.sis-attendance-na {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sis-text-muted);
+}
+
+.sis-attendance-track {
+  width: 76px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.sis-attendance-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
