@@ -4,6 +4,7 @@ export default function FormInput({
   error,
   id,
   label,
+  leadingIcon,
   onChange,
   placeholder,
   type = "text",
@@ -20,6 +21,11 @@ export default function FormInput({
         </span>
       </label>
       <div className="form-field__control">
+        {leadingIcon ? (
+          <span className="form-field__icon" aria-hidden="true">
+            {leadingIcon}
+          </span>
+        ) : null}
         <input
           id={id}
           name={id}
