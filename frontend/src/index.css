@@ -1,0 +1,101 @@
+:root {
+  --sis-sidebar-bg: #0f1b3d;
+  --sis-sidebar-hover: #1e293b;
+  --sis-sidebar-text: #f8fafc;
+  --sis-sidebar-muted: #94a3b8;
+  --sis-primary: #1d4ed8;
+  --sis-primary-hover: #1e40af;
+  --sis-primary-light: #dbeafe;
+  --sis-canvas-bg: #f4f6fa;
+  --sis-surface: #ffffff;
+  --sis-surface-secondary: #eef2f7;
+  --sis-border: #e2e8f0;
+  --sis-text-primary: #0f172a;
+  --sis-text-secondary: #475569;
+  --sis-text-muted: #64748b;
+
+  --sis-status-active-bg: #dcfce7;
+  --sis-status-active-text: #14532d;
+  --sis-status-inactive-bg: #eef2f7;
+  --sis-status-inactive-text: #475569;
+  --sis-status-transferred-bg: #fef3c7;
+  --sis-status-transferred-text: #78350f;
+
+  --sis-danger: #93000a;
+  --sis-danger-bg: #ffdad6;
+  --sis-warning: #78350f;
+  --sis-success: #14532d;
+
+  --sis-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --sis-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  --sis-radius-sm: 6px;
+  --sis-radius-md: 8px;
+  --sis-radius-lg: 10px;
+
+  --sis-font-heading: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --sis-font-body: "Reddit Sans", system-ui, -apple-system, sans-serif;
+  --sis-font-mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--sis-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sis-text-primary);
+  background-color: var(--sis-canvas-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--sis-font-heading);
+  margin: 0;
+  color: var(--sis-text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--sis-font-body);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
