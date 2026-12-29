@@ -7,23 +7,25 @@ import { StudentRepository } from "./StudentRepository.js";
  * Polymorphically interchangeable with ApiStudentRepository.
  */
 export class MockStudentRepository extends StudentRepository {
+  #students;
+
   constructor(initialData = MOCK_STUDENTS) {
     super();
-    this._students = initialData.map((item) => Student.fromApi(item));
+    this.#students = initialData.map((item) => Student.fromApi(item));
   }
 
-  async _simulateDelay(ms = 120) {
+  async #simulateDelay(ms = 120) {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   async getAll() {
-    await this._simulateDelay();
-    return this._students.map((s) => Student.fromApi(s));
+    await this.#simulateDelay();
+    return this.#students.map((s) => Student.fromApi(s));
   }
 
   async getById(id) {
-    await this._simulateDelay();
-    const found = this._students.find((s) => String(s.id) === String(id));
+    await this.#simulateDelay();
+    const found = this.#students.find((s) => String(s.id) === String(id));
     if (!found) {
       const error = new Error("Student record not found.");
       error.status = 404;
@@ -33,10 +35,10 @@ export class MockStudentRepository extends StudentRepository {
   }
 
   async create(student) {
-    await this._simulateDelay();
+    await this.#simulateDelay();
     const candidate = student instanceof Student ? student : Student.fromApi(student);
 
-    const duplicate = this._students.find(
+    const duplicate = this.#students.find(
       (s) => s.admissionNo.toUpperCase() === candidate.admissionNo.toUpperCase()
     );
     if (duplicate) {
@@ -51,20 +53,20 @@ export class MockStudentRepository extends StudentRepository {
     }
 
     const nextId =
-      this._students.reduce((max, s) => Math.max(max, Number(s.id) || 0), 0) + 1;
+      this.#students.reduce((max, s) => Math.max(max, Number(s.id) || 0), 0) + 1;
     const created = new Student({
       ...candidate,
       id: nextId,
       classroom: candidate.classroom,
       guardian: candidate.guardian,
     });
-    this._students = [created, ...this._students];
+    this.#students = [created, ...this.#students];
     return Student.fromApi(created);
   }
 
   async update(id, student) {
-    await this._simulateDelay();
-    const index = this._students.findIndex((s) => String(s.id) === String(id));
+    await this.#simulateDelay();
+    const index = this.#students.findIndex((s) => String(s.id) === String(id));
     if (index === -1) {
       const error = new Error("Student record not found.");
       error.status = 404;
@@ -72,7 +74,7 @@ export class MockStudentRepository extends StudentRepository {
     }
 
     const candidate = student instanceof Student ? student : Student.fromApi(student);
-    const duplicate = this._students.find(
+    const duplicate = this.#students.find(
       (s) =>
         s.admissionNo.toUpperCase() === candidate.admissionNo.toUpperCase() &&
         String(s.id) !== String(id)
@@ -90,11 +92,11 @@ export class MockStudentRepository extends StudentRepository {
 
     const updated = new Student({
       ...candidate,
-      id: this._students[index].id,
+      id: this.#students[index].id,
       classroom: candidate.classroom,
       guardian: candidate.guardian,
     });
-    this._students[index] = updated;
+    this.#students[index] = updated;
     return Student.fromApi(updated);
   }
 }

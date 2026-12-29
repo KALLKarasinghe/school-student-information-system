@@ -6,8 +6,10 @@ import { API_CONFIG } from "../utils/constants.js";
  * and normalized error handling for Django REST Framework endpoints.
  */
 export class ApiClient {
+  #client;
+
   constructor(baseURL = API_CONFIG.BASE_URL, timeout = API_CONFIG.TIMEOUT_MS) {
-    this._client = axios.create({
+    this.#client = axios.create({
       baseURL,
       timeout,
       headers: {
@@ -16,7 +18,7 @@ export class ApiClient {
       },
     });
 
-    this._client.interceptors.request.use((config) => {
+    this.#client.interceptors.request.use((config) => {
       const token =
         localStorage.getItem("access_token") || localStorage.getItem("token");
       if (token) {
@@ -27,7 +29,7 @@ export class ApiClient {
     });
   }
 
-  _normalizeError(error) {
+  #normalizeError(error) {
     if (!error.response) {
       const networkErr = new Error(
         "Unable to reach the server. Please verify the Django API is running."
@@ -65,28 +67,28 @@ export class ApiClient {
 
   async get(url, params = {}) {
     try {
-      const response = await this._client.get(url, { params });
+      const response = await this.#client.get(url, { params });
       return response.data;
     } catch (error) {
-      throw this._normalizeError(error);
+      throw this.#normalizeError(error);
     }
   }
 
   async post(url, payload) {
     try {
-      const response = await this._client.post(url, payload);
+      const response = await this.#client.post(url, payload);
       return response.data;
     } catch (error) {
-      throw this._normalizeError(error);
+      throw this.#normalizeError(error);
     }
   }
 
   async patch(url, payload) {
     try {
-      const response = await this._client.patch(url, payload);
+      const response = await this.#client.patch(url, payload);
       return response.data;
     } catch (error) {
-      throw this._normalizeError(error);
+      throw this.#normalizeError(error);
     }
   }
 }

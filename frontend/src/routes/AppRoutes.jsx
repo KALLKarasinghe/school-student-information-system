@@ -42,7 +42,6 @@ export function AppRoutes() {
         <Route path="/students/:id" element={<StudentProfilePage />} />
         <Route path="/students/:id/edit" element={<StudentFormPage />} />
         <Route path="/classes" element={<ModuleNotice title="Classes" />} />
-        <Route path="/attendance" element={<ModuleNotice title="Attendance" />} />
         <Route path="/subjects" element={<SubjectAndResult />} />
         <Route
           path="/reports"

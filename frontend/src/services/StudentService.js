@@ -8,35 +8,38 @@ import { API_CONFIG, STUDENT_STATUS } from "../utils/constants.js";
  * repository selection, CRUD orchestration, multi-criteria filtering, sorting and pagination.
  */
 export class StudentService {
+  #isMockMode;
+  #repository;
+
   constructor(repository = null, { isMockMode = API_CONFIG.USE_MOCK } = {}) {
-    this._isMockMode = Boolean(isMockMode);
-    this._repository =
+    this.#isMockMode = Boolean(isMockMode);
+    this.#repository =
       repository ||
-      (this._isMockMode
+      (this.#isMockMode
         ? new MockStudentRepository()
         : new ApiStudentRepository());
   }
 
   get isMockMode() {
-    return this._isMockMode;
+    return this.#isMockMode;
   }
 
   async listStudents(params = {}) {
-    return this._repository.getAll(params);
+    return this.#repository.getAll(params);
   }
 
   async getStudentById(id) {
-    return this._repository.getById(id);
+    return this.#repository.getById(id);
   }
 
   async createStudent(formData) {
     const student = Student.fromApi(formData);
-    return this._repository.create(student);
+    return this.#repository.create(student);
   }
 
   async updateStudent(id, formData) {
     const student = Student.fromApi({ ...formData, id });
-    return this._repository.update(id, student);
+    return this.#repository.update(id, student);
   }
 
   /**
