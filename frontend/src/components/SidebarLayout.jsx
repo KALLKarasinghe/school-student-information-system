@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 const PAGE_TITLES = {
   "/dashboard": "Dashboard",
   "/students": "Student Directory",
-  "/classes": "Classes",
+  "/classes": "Class Management",
   "/subjects": "Subjects & Results",
   "/reports": "Reports & Analytics",
   "/users": "User Management",
