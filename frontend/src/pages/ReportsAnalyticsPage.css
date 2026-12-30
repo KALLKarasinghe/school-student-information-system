@@ -1,0 +1,135 @@
+/* Reports & Analytics Page — School Hub Design System */
+.ra-page {
+  --ra-primary: #1d4ed8;
+  --ra-primary-hover: #1e40af;
+  --ra-secondary: #475569;
+  --ra-surface: #ffffff;
+  --ra-surface-container: #eef2f7;
+  --ra-border: #e2e8f0;
+  --ra-text: #0f1b3d;
+  --ra-info: #0369a1;
+
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--ra-text);
+  font-family: var(--sis-font-body, "Reddit Sans", system-ui, sans-serif);
+}
+
+/* ---------- Header ---------- */
+.ra-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ra-title {
+  margin: 0 0 4px;
+  font-family: var(--sis-font-heading, "Schibsted Grotesk", system-ui, sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ra-text);
+  line-height: 1.25;
+}
+
+.ra-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ra-secondary);
+}
+
+.ra-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: var(--sis-font-heading, "Schibsted Grotesk", system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ra-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.ra-btn-secondary {
+  background: var(--ra-surface);
+  color: var(--ra-text);
+  border: 1px solid var(--ra-border);
+}
+
+.ra-btn-secondary:hover {
+  background: var(--ra-surface-container);
+  border-color: #cbd5e1;
+}
+
+.ra-btn-primary {
+  background: var(--ra-primary);
+  color: #ffffff;
+  border: 1px solid var(--ra-primary);
+}
+
+.ra-btn-primary:hover {
+  background: var(--ra-primary-hover);
+  border-color: var(--ra-primary-hover);
+}
+
+/* ---------- Feedback Banner ---------- */
+.ra-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: var(--ra-info);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ra-toast-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ---------- Page Layout Containers ---------- */
+.ra-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ra-reports-section {
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .ra-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

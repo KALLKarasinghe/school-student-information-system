@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { SidebarLayout } from "../components/SidebarLayout";
 import Login from "../pages/Login";
+import { ReportsAnalyticsPage } from "../pages/ReportsAnalyticsPage";
 import { StudentDirectoryPage } from "../pages/StudentDirectoryPage";
 import { StudentProfilePage } from "../pages/StudentProfilePage";
 import AddEditStudent from "../pages/Students/addeditStudent";
@@ -57,10 +58,7 @@ export function AppRoutes() {
                 element={<ModuleNotice title="Classes" />}
               />
               <Route path="/subjects" element={<SubjectAndResult />} />
-              <Route
-                path="/reports"
-                element={<ModuleNotice title="Reports & Analytics" />}
-              />
+              <Route path="/reports" element={<ReportsAnalyticsPage />} />
               <Route path="/users" element={<UserManagementPage />} />
               <Route path="*" element={<Navigate to="/students" replace />} />
             </Routes>
