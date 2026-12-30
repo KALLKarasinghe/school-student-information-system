@@ -17,15 +17,84 @@ const ENROLMENT_STATS = [
   { label: "Grade 12–13", count: 340, percent: 70, tone: "success" },
 ];
 
+const GENERATED_REPORTS = [
+  {
+    id: "rep-1",
+    name: "Term 3 Attendance Summary",
+    scope: "All Grades (6–13)",
+    format: "PDF",
+    lastGenerated: "15 Dec 2026",
+  },
+  {
+    id: "rep-2",
+    name: "Student Enrolment & Census Register",
+    scope: "1,428 Active Students",
+    format: "CSV",
+    lastGenerated: "14 Dec 2026",
+  },
+  {
+    id: "rep-3",
+    name: "GCE O/L Term 3 Performance Analysis",
+    scope: "Grades 10 & 11",
+    format: "PDF",
+    lastGenerated: "12 Dec 2026",
+  },
+];
+
+function triggerCsvDownload(filename, rows) {
+  const csvContent = rows
+    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+    .join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
 export function ReportsAnalyticsPage() {
   const [statusMessage, setStatusMessage] = useState("");
 
   const handleExportCsv = () => {
-    setStatusMessage("CSV export will be enabled once all report components are connected.");
+    const rows = [
+      ["Category", "Label", "Value"],
+      ...MONTHLY_ATTENDANCE_DATA.map((item) => [
+        "Monthly Attendance Rate (2026)",
+        item.month,
+        `${item.rate}%`,
+      ]),
+      ...ENROLMENT_STATS.map((item) => [
+        "Student Enrolment Statistics",
+        item.label,
+        item.count,
+      ]),
+    ];
+    triggerCsvDownload("annual-analytics-2026.csv", rows);
+    setStatusMessage("Exported annual-analytics-2026.csv (preview analytics data).");
   };
 
   const handleExportPdf = () => {
-    setStatusMessage("PDF report export will be enabled once all report components are connected.");
+    setStatusMessage("Opening print / Save as PDF view for the Annual Analytics Report.");
+    window.print();
+  };
+
+  const handleReportDownload = (report) => {
+    if (report.format === "CSV") {
+      const rows = [
+        ["Grade Band", "Active Students"],
+        ...ENROLMENT_STATS.map((item) => [item.label, item.count]),
+      ];
+      triggerCsvDownload("student-enrolment-census-2026.csv", rows);
+      setStatusMessage(`Downloaded "${report.name}" as CSV.`);
+    } else {
+      setStatusMessage(
+        `Prepared "${report.name}" (${report.format}) — connect backend report endpoint for live PDF generation.`
+      );
+    }
   };
 
   return (
@@ -150,6 +219,48 @@ export function ReportsAnalyticsPage() {
           </div>
         </article>
       </div>
+
+      {/* Generated & Scheduled Reports Table */}
+      <article className="ra-card ra-table-card">
+        <div className="ra-table-card-header">
+          <h2 className="ra-card-title">Generated &amp; Scheduled Reports</h2>
+        </div>
+
+        <div className="ra-table-wrap">
+          <table className="ra-table">
+            <thead>
+              <tr>
+                <th>Report Name</th>
+                <th>Scope</th>
+                <th>Format</th>
+                <th>Last Generated</th>
+                <th className="ra-action-col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {GENERATED_REPORTS.map((report) => (
+                <tr key={report.id}>
+                  <td className="ra-report-name">{report.name}</td>
+                  <td>{report.scope}</td>
+                  <td>
+                    <span className="ra-format-badge">{report.format}</span>
+                  </td>
+                  <td>{report.lastGenerated}</td>
+                  <td className="ra-action-col">
+                    <button
+                      type="button"
+                      className="ra-download-btn"
+                      onClick={() => handleReportDownload(report)}
+                    >
+                      Download
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
     </section>
   );
 }

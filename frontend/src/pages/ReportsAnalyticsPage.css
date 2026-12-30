@@ -2,6 +2,7 @@
 .ra-page {
   --ra-primary: #1d4ed8;
   --ra-primary-hover: #1e40af;
+  --ra-primary-container: #dbeafe;
   --ra-secondary: #475569;
   --ra-surface: #ffffff;
   --ra-surface-container: #eef2f7;
@@ -292,6 +293,91 @@
   color: var(--ra-text);
 }
 
+/* ---------- Reports Table Card ---------- */
+.ra-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ra-table-card-header {
+  padding: 20px 24px 16px;
+}
+
+.ra-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ra-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ra-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ra-muted);
+  background: #f8fafc;
+  padding: 12px 24px;
+  border-top: 1px solid var(--ra-border);
+  border-bottom: 1px solid var(--ra-border);
+  white-space: nowrap;
+}
+
+.ra-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--ra-border);
+  color: var(--ra-secondary);
+  vertical-align: middle;
+}
+
+.ra-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ra-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ra-report-name {
+  font-weight: 600;
+  color: var(--ra-text);
+}
+
+.ra-format-badge {
+  display: inline-block;
+  font-family: var(--sis-font-mono, "Source Code Pro", monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ra-surface-container);
+  color: var(--ra-text);
+}
+
+.ra-action-col {
+  text-align: right;
+}
+
+.ra-download-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  color: var(--ra-primary);
+  font-family: var(--sis-font-heading, "Schibsted Grotesk", system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.ra-download-btn:hover {
+  background: var(--ra-primary-container);
+  color: var(--ra-primary-hover);
+}
+
 @media (max-width: 960px) {
   .ra-charts-grid {
     grid-template-columns: 1fr;
@@ -301,6 +387,19 @@
 @media (max-width: 600px) {
   .ra-card {
     padding: 18px 16px;
+  }
+
+  .ra-table-card {
+    padding: 0;
+  }
+
+  .ra-table-card-header {
+    padding: 16px;
+  }
+
+  .ra-table th,
+  .ra-table td {
+    padding: 12px 16px;
   }
 
   .ra-bar-chart {
