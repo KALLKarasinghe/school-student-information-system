@@ -125,7 +125,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ra-card {
@@ -235,6 +235,61 @@
 .ra-bar-baseline {
   margin-top: 12px;
   border-top: 1px solid var(--ra-border);
+}
+
+/* ---------- Enrolment Horizontal Progress Bars ---------- */
+.ra-enrolment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.ra-enrolment-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 44px;
+  align-items: center;
+  gap: 14px;
+}
+
+.ra-enrolment-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ra-secondary);
+  white-space: nowrap;
+}
+
+.ra-progress-track {
+  height: 11px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--ra-surface-container);
+  overflow: hidden;
+}
+
+.ra-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ra-progress-fill.tone-primary {
+  background: var(--ra-primary);
+}
+
+.ra-progress-fill.tone-info {
+  background: var(--ra-info);
+}
+
+.ra-progress-fill.tone-success {
+  background: var(--ra-success);
+}
+
+.ra-enrolment-count {
+  text-align: right;
+  font-family: var(--sis-font-mono, "Source Code Pro", monospace);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ra-text);
 }
 
 @media (max-width: 960px) {

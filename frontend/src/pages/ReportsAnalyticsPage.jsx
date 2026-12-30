@@ -10,6 +10,13 @@ const MONTHLY_ATTENDANCE_DATA = [
   { month: "Dec", rate: 95, highlight: true },
 ];
 
+const ENROLMENT_STATS = [
+  { label: "Grade 6–7", count: 324, percent: 68, tone: "primary" },
+  { label: "Grade 8–9", count: 318, percent: 66, tone: "primary" },
+  { label: "Grade 10–11", count: 446, percent: 92, tone: "info" },
+  { label: "Grade 12–13", count: 340, percent: 70, tone: "success" },
+];
+
 export function ReportsAnalyticsPage() {
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -107,6 +114,40 @@ export function ReportsAnalyticsPage() {
             })}
           </div>
           <div className="ra-bar-baseline" aria-hidden="true" />
+        </article>
+
+        {/* Right Card: Student Enrolment Statistics */}
+        <article className="ra-card">
+          <div className="ra-card-header">
+            <div>
+              <h2 className="ra-card-title">Student Enrolment Statistics</h2>
+              <p className="ra-card-subtitle">
+                Total 1,428 students · 186 new admissions in 2026
+              </p>
+            </div>
+          </div>
+
+          <div className="ra-enrolment-list">
+            {ENROLMENT_STATS.map((item) => (
+              <div key={item.label} className="ra-enrolment-row">
+                <span className="ra-enrolment-label">{item.label}</span>
+                <div
+                  className="ra-progress-track"
+                  role="progressbar"
+                  aria-valuenow={item.count}
+                  aria-valuemin={0}
+                  aria-valuemax={500}
+                  aria-label={`${item.label}: ${item.count} students`}
+                >
+                  <div
+                    className={`ra-progress-fill tone-${item.tone}`}
+                    style={{ width: `${item.percent}%` }}
+                  />
+                </div>
+                <span className="ra-enrolment-count">{item.count}</span>
+              </div>
+            ))}
+          </div>
         </article>
       </div>
     </section>
